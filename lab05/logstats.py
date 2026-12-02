@@ -21,3 +21,26 @@ def count_levels(lines) -> dict:
         except ValueError:
             counts["BROKEN"] = counts.get("BROKEN", 0) + 1
     return counts
+
+def top_errors(lines, n: int) -> list:
+    error_messages = {}
+    for line in lines:
+        try:
+            event = parse_event(line)
+            if event["level"] == "ERROR":
+                msg = event["message"]
+                error_messages[msg] = error_messages.get(msg, 0) + 1
+        except ValueError:
+            pass
+    sorted_errors = sorted(error_messages.items(), key=lambda x: (-x[1], x[0]))
+    return sorted_errors[:n]
+
+def format_report(counts: dict, errors: list) -> str:
+    lines = ["Отчёт по журналу", ""]
+    for level in sorted(counts.keys()):
+        lines.append(f"{level}: {counts[level]}")
+    lines.append("")
+    lines.append("Частые ошибки:")
+    for msg, count in errors:
+        lines.append(f"- {msg} — {count}")
+    return "\n".join(lines) + "\n"
