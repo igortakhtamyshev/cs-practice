@@ -42,3 +42,29 @@ def parse_settings(lines: list[str]) -> dict:
                 settings[current_key] = _convert_value(value)
                 
     return settings
+
+def _convert_value(val: str):
+    val_lower = val.lower()
+    if val_lower in ("true", "yes"):
+        return True
+    if val_lower in ("false", "no"):
+        return False
+    
+    try:
+        if "." in val:
+            return float(val)
+        return int(val)
+    except ValueError:
+        return val
+
+def merge_by_key(rows: list[dict], extra: dict, key: str = "id") -> list[dict]:
+    result = []
+    for row in rows:
+        new_row = dict(row)
+        if key in row and row[key] in extra:
+            new_row.update(extra[row[key]])
+        result.append(new_row)
+    return result
+
+def records_to_json(records: list[dict]) -> str:
+    return json.dumps(records, ensure_ascii=False, indent=2, sort_keys=True)
