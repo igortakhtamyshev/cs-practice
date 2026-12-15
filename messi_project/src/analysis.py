@@ -2,7 +2,6 @@ import os
 from collections import Counter
 
 import os
-from collections import Counter
 
 import numpy as np
 
@@ -20,23 +19,40 @@ def count_rows(data):
 
 
 def mean(data, col):
-    return sum(r[col] for r in data) / len(data)
+    total = 0
+    for r in data:
+        total += r[col]
+    return total / len(data)
 
 
 def count_by(data, col):
-    return Counter(r[col] for r in data)
+    counts = {}
+    for r in data:
+        key = r[col]
+        counts[key] = counts.get(key, 0) + 1
+    return counts
+
 
 
 def top_category(counts):
-    return max(counts, key=counts.get)
+    best_key = None
+    for key in counts:
+        if best_key is None or counts[key] > counts[best_key]:
+            best_key = key
+    return best_key
 
 
 def goals_by_year(data):
-    return dict(sorted(count_by(data, "year").items()))
+    counts = count_by(data, "year")
+    return dict(sorted(counts.items()))
 
 
 def filter_rows(data, col, value):
-    return [r for r in data if r[col] == value]
+    result = []
+    for r in data:
+        if r[col] == value:
+            result.append(r)
+    return result
 
 
 def goal_diff(row):
@@ -44,7 +60,10 @@ def goal_diff(row):
 
 
 def mean_goal_diff(data):
-    return sum(goal_diff(r) for r in data) / len(data)
+    total = 0
+    for r in data:
+        total += goal_diff(r)
+    return total / len(data)
 
 def numpy_block(data):
     # 1. массив минут голов
