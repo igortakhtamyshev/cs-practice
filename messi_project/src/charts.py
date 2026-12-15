@@ -16,3 +16,20 @@ def line_by_year(goals_by_year):
     ax.set_xlabel("Год")
     ax.set_ylabel("Количество голов")
     fig.savefig(os.path.join(CHARTS_DIR, "goals_by_year.png"), dpi=160, bbox_inches="tight")
+
+def bar_by_tournament(by_tournament):
+    items = sorted(by_tournament.items(), key=lambda x: -x[1])
+    names = []
+    goals = []
+    for name, count in items:
+        names.append(name)
+        goals.append(count)
+
+    fig, ax = plt.subplots()
+    ax.bar(names, goals)
+    ax.set_ylim(bottom=0)
+    ax.set_title("Голы Месси по турнирам")
+    ax.set_xlabel("Турнир")
+    ax.set_ylabel("Количество голов")
+    plt.setp(ax.get_xticklabels(), rotation=45, ha="right")
+    fig.savefig(os.path.join(CHARTS_DIR, "goals_by_tournament.png"), dpi=160, bbox_inches="tight")
