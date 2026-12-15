@@ -8,6 +8,8 @@ import numpy as np
 from load_data import load_csv
 
 from load_data import load_csv
+import charts
+
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_PATH = os.path.join(BASE, "data", "source.csv")
@@ -107,6 +109,8 @@ def main():
 
     for line in lines:
         print(line)
+        
+    charts.line_by_year(by_year)
 
     with open(ANSWERS_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
