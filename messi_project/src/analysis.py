@@ -1,6 +1,13 @@
 import os
 from collections import Counter
 
+import os
+from collections import Counter
+
+import numpy as np
+
+from load_data import load_csv
+
 from load_data import load_csv
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,6 +46,20 @@ def goal_diff(row):
 def mean_goal_diff(data):
     return sum(goal_diff(r) for r in data) / len(data)
 
+def numpy_block(data):
+    # 1. массив минут голов
+    values = np.array([r["minute"] for r in data])
+    above_average = values[values > values.mean()]
+    # 2. таблица из двух числовых столбцов: минута и разница в счёте
+    table = np.array([[r["minute"], goal_diff(r)] for r in data])
+    return [
+        f"NumPy: форма массива минут: {values.shape}",
+        f"NumPy: среднее = {values.mean():.1f}, максимум = {values.max()}",
+        f"NumPy: голов выше средней минуты: {len(above_average)}",
+        f"NumPy: форма таблицы (минута, разница): {table.shape}",
+        f"NumPy: срез table[:3, :2] = {table[:3, :2].tolist()}",
+    ]
+
 
 def main():
     data = load_csv(CSV_PATH)
@@ -62,8 +83,12 @@ def main():
         f"Средняя минута гола дома: {mean(home, 'minute'):.1f}, в гостях: {mean(away, 'minute'):.1f}",
         f"Средняя разница в счёте матча (голы команды - голы соперника): {diff:.2f}",
     ]
+
+    lines += numpy_block(data)
+
     for line in lines:
         print(line)
+
     with open(ANSWERS_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
