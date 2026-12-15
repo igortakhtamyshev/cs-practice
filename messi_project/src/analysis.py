@@ -111,12 +111,15 @@ def main():
         print(line)
 
     minutes = []
+    diffs = []
     for r in data:
         minutes.append(r["minute"])
+        diffs.append(goal_diff(r))
 
     charts.line_by_year(by_year)
     charts.bar_by_tournament(by_tournament)
     charts.histogram_minutes(minutes)
+    charts.scatter_minute_diff(minutes, diffs)
 
     with open(ANSWERS_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")

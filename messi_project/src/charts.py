@@ -41,3 +41,11 @@ def histogram_minutes(minutes):
     ax.set_xlabel("Минута матча")
     ax.set_ylabel("Количество голов")
     fig.savefig(os.path.join(CHARTS_DIR, "minutes_histogram.png"), dpi=160, bbox_inches="tight")
+
+def scatter_minute_diff(minutes, diffs):
+    fig, ax = plt.subplots()
+    ax.scatter(minutes, diffs, alpha=0.3)
+    ax.set_title("Минута гола и разница в счёте матча")
+    ax.set_xlabel("Минута гола")
+    ax.set_ylabel("Разница в счёте (команда - соперник)")
+    fig.savefig(os.path.join(CHARTS_DIR, "minute_vs_diff.png"), dpi=160, bbox_inches="tight")
