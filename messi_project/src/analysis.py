@@ -1,13 +1,12 @@
 import os
-from collections import Counter
 
-import os
+
 
 import numpy as np
 
 from load_data import load_csv
 
-from load_data import load_csv
+
 import charts
 
 
