@@ -110,9 +110,13 @@ def main():
     for line in lines:
         print(line)
 
-    charts.line_by_year(by_year)
+    minutes = []
+    for r in data:
+        minutes.append(r["minute"])
 
+    charts.line_by_year(by_year)
     charts.bar_by_tournament(by_tournament)
+    charts.histogram_minutes(minutes)
 
     with open(ANSWERS_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")

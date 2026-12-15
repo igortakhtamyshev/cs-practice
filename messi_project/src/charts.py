@@ -33,3 +33,11 @@ def bar_by_tournament(by_tournament):
     ax.set_ylabel("Количество голов")
     plt.setp(ax.get_xticklabels(), rotation=45, ha="right")
     fig.savefig(os.path.join(CHARTS_DIR, "goals_by_tournament.png"), dpi=160, bbox_inches="tight")
+
+def histogram_minutes(minutes):
+    fig, ax = plt.subplots()
+    ax.hist(minutes, bins=range(0, 115, 5), edgecolor="black")
+    ax.set_title("Распределение минут, на которых Месси забивал")
+    ax.set_xlabel("Минута матча")
+    ax.set_ylabel("Количество голов")
+    fig.savefig(os.path.join(CHARTS_DIR, "minutes_histogram.png"), dpi=160, bbox_inches="tight")
